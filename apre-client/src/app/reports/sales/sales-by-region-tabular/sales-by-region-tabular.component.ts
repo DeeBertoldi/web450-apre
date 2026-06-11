@@ -21,7 +21,8 @@ import { TableComponent } from './../../../shared/table/table.component';
           </select>
         </div>
         <div class="form__actions">
-          <button class="button button--primary" type="submit">Submit</button>
+          <button class="button button--primary" type="submit">GET DATA</button>
+          <!-- Week 2 minor task m-025: Updated button text from "Submit" to "Get Data" to make the action clearer for users. -->
         </div>
       </form>
 
