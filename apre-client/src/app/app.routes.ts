@@ -25,6 +25,7 @@ import { CallDurationByDateRangeComponent } from './reports/agent-performance/ca
 import { ChannelRatingByMonthComponent } from './reports/customer-feedback/channel-rating-by-month/channel-rating-by-month.component';
 import { CustomerFeedbackComponent } from './reports/customer-feedback/customer-feedback.component';
 import { SalesByRegionTabularComponent } from './reports/sales/sales-by-region-tabular/sales-by-region-tabular.component';
+import { MonthlySalesComponent } from './reports/sales/monthly-sales/monthly-sales.component';
 
 // Export user-management routes
 export const userManagementRoutes: Routes = [
@@ -45,7 +46,7 @@ export const userManagementRoutes: Routes = [
     path: 'users/:id',
     component: UserDetailsComponent
   }
-]
+];
 
 // Sales reports routes
 export const salesReportRoutes: Routes = [
@@ -56,6 +57,11 @@ export const salesReportRoutes: Routes = [
   {
     path: 'sales-by-region-tabular',
     component: SalesByRegionTabularComponent
+  },
+  {
+    // Week 2 Major Task M-064: Route for the Monthly Sales report component.
+    path: 'monthly-sales',
+    component: MonthlySalesComponent
   }
 ];
 

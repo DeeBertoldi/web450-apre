@@ -113,37 +113,37 @@ import { CookieService } from 'ngx-cookie-service';
 
     .app__side-menu {
       width: 250px;
-      background-color: white; /* White background */
-      color: #4e4a4a; /* Text color */
+      background-color: white;
+      color: #4e4a4a;
       padding: 0;
       height: 100vh;
       position: fixed;
-      border-top-right-radius: 8px; /* Rounded top-right corner */
-      border-bottom-right-radius: 8px; /* Rounded bottom-right corner */
-      box-shadow: 4px 0 8px rgba(0, 0, 0, 0.1); /* Card-like shadow on the right */
+      border-top-right-radius: 8px;
+      border-bottom-right-radius: 8px;
+      box-shadow: 4px 0 8px rgba(0, 0, 0, 0.1);
     }
 
     .app__side-menu-header {
-      background-color: #20c997; /* Match avatar background color */
-      padding: 20px 10px; /* Reverted padding */
+      background-color: #20c997;
+      padding: 20px 10px;
       border-bottom: 1px solid #ddd;
     }
 
     .app__side-menu-title {
       margin: 0;
-      color: white; /* White text color */
+      color: white;
     }
 
     .app__side-menu-link {
       display: block;
       padding: 10px 20px;
-      color: #4e4a4a; /* Text color */
+      color: #4e4a4a;
       text-decoration: none;
       border-bottom: 1px solid #ddd;
     }
 
     .app__side-menu-link:hover {
-      background-color: #f2f5f7; /* Hover background color */
+      background-color: #f2f5f7;
     }
 
     .app__side-menu-section {
@@ -151,7 +151,7 @@ import { CookieService } from 'ngx-cookie-service';
     }
 
     .app__side-menu-sub-links {
-      padding-left: 20px; /* Indentation for sub-links */
+      padding-left: 20px;
     }
 
     .app__side-menu-sub-link {
@@ -159,7 +159,7 @@ import { CookieService } from 'ngx-cookie-service';
     }
 
     .app__side-menu-sub-link:hover {
-      background-color: #e9ecef; /* Hover background color for sub-links */
+      background-color: #e9ecef;
     }
 
     .app__user-arrow {
@@ -173,16 +173,16 @@ import { CookieService } from 'ngx-cookie-service';
     }
 
     .app__main-content {
-      margin-left: 250px; /* Align with the width of the side menu */
+      margin-left: 250px;
       flex: 1;
       display: flex;
       flex-direction: column;
-      background-color: #f2f5f7; /* Main content background color */
-      color: #4e4a4a; /* Text color */
+      background-color: #f2f5f7;
+      color: #4e4a4a;
     }
 
     .app__header {
-      background-color: #20c997; /* Header background color */
+      background-color: #20c997;
       padding: 10px 20px;
       display: flex;
       justify-content: space-between;
@@ -198,7 +198,7 @@ import { CookieService } from 'ngx-cookie-service';
 
     .app__header-title {
       font-size: 1.5em;
-      color: white; /* White text color */
+      color: white;
     }
 
     .app__user-profile {
@@ -212,14 +212,14 @@ import { CookieService } from 'ngx-cookie-service';
       width: 40px;
       height: 40px;
       border-radius: 50%;
-      background-color: #f2f5f7; /* Avatar background color */
-      color: #1b5e20; /* Darker green for initials */
+      background-color: #f2f5f7;
+      color: #1b5e20;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 1em;
-      margin-right: 3px; /* Reduced margin */
-      border: 2px solid #000; /* Black border */
+      margin-right: 3px;
+      border: 2px solid #000;
     }
 
     .app__user-arrow {
@@ -240,9 +240,9 @@ import { CookieService } from 'ngx-cookie-service';
       box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
       padding: 10px;
       z-index: 1;
-      min-width: 150px; /* Adjust this width as needed */
-      top: 50px; /* Adjust this value to position the dropdown below the circle */
-      white-space: nowrap; /* Prevents text from wrapping */
+      min-width: 150px;
+      top: 50px;
+      white-space: nowrap;
     }
 
     .app__user-dropdown.show {
@@ -253,11 +253,11 @@ import { CookieService } from 'ngx-cookie-service';
       color: black;
       text-decoration: none;
       display: block;
-      padding: 5px 10px; /* Adjust padding as needed */
+      padding: 5px 10px;
     }
 
     .app__user-dropdown-link:hover {
-      background-color: #f1f1f1; /* Hover background color */
+      background-color: #f1f1f1;
     }
 
     .app__main {
@@ -267,13 +267,13 @@ import { CookieService } from 'ngx-cookie-service';
 
     .app__footer {
       text-align: center;
-      background-color: white; /* Footer background color */
-      color: #4e4a4a; /* Text color */
+      background-color: white;
+      color: #4e4a4a;
       padding: 10px;
       margin-top: auto;
-      border-top-left-radius: 8px; /* Rounded top-left corner */
-      border-top-right-radius: 8px; /* Rounded top-right corner */
-      box-shadow: 0 -4px 8px rgba(0, 0, 0, 0.1); /* Card-like shadow on the top */
+      border-top-left-radius: 8px;
+      border-top-right-radius: 8px;
+      box-shadow: 0 -4px 8px rgba(0, 0, 0, 0.1);
     }
 
     .lighter-hr {
@@ -284,12 +284,11 @@ import { CookieService } from 'ngx-cookie-service';
   `
 })
 export class MainLayoutComponent {
-  title = 'APRE'; // Title of the application displayed in the side menu
-  dropdownVisible = false; // Variable to keep track of the visibility of the user dropdown menu
-  sessionUser: any; // Placeholder for the session user
+  title = 'APRE';
+  dropdownVisible = false;
+  sessionUser: any;
   userInitial: string;
 
-  // Object to keep track of the visibility of the sub-sections in the side menu
   sections: any = {
     salesReports: false,
     agentPerformanceReports: false,
@@ -297,16 +296,16 @@ export class MainLayoutComponent {
     userManagement: false
   };
 
-  // Array to hold the user management links in the side menu. Must be an admin to see these links
   userManagement = [
     { name: 'Users', url: '/user-management/users' },
     { name: 'Create User', url: '/user-management/users/new' },
   ];
 
-  // Array to hold the sales reports links in the side menu. These links are visible to all users
   salesReports = [
     { name: 'Sales by Region', url: '/reports/sales/sales-by-region' },
     { name: 'Sales by Region - Tabular', url: '/reports/sales/sales-by-region-tabular' },
+    // Week 2 Major Task M-064: Add Monthly Sales report link to the Sales Reports menu.
+    { name: 'Monthly Sales', url: '/reports/sales/monthly-sales' },
     // Add more reports as needed
   ];
 
@@ -327,12 +326,10 @@ export class MainLayoutComponent {
     console.log(this.userInitial)
   }
 
-  // Function to toggle the user dropdown menu
   toggleDropdown() {
     this.dropdownVisible = !this.dropdownVisible;
   }
 
-  // Function to toggle the visibility of the sub-sections in the side menu
   toggleSection(event: MouseEvent, section: string) {
     const target = event.target as HTMLElement;
     if (target.classList.contains('app__side-menu-link') && !target.classList.contains('app__side-menu-sub-link')) {
