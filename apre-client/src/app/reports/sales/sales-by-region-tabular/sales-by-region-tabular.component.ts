@@ -21,8 +21,12 @@ import { TableComponent } from './../../../shared/table/table.component';
           </select>
         </div>
         <div class="form__actions">
-          <button class="button button--primary" type="submit">GET DATA</button>
-          <!-- Week 2 minor task m-025: Updated button text from "Submit" to "Get Data" to make the action clearer for users. -->
+          <!-- Week 3 minor task m-039:
+               Changed the button color class from button--primary to button--secondary
+               to match the APRE task requirement for the SalesByRegionTabularComponent. -->
+          <button class="button button--secondary" type="submit">GET DATA</button>
+          <!-- Week 2 minor task m-025:
+               Updated button text from "Submit" to "GET DATA" to make the action clearer for users. -->
         </div>
       </form>
 
@@ -46,6 +50,7 @@ import { TableComponent } from './../../../shared/table/table.component';
       flex-direction: column;
       align-items: center;
     }
+
     .form, .chart-card {
       width: 50%;
       margin: 20px 0;
