@@ -14,6 +14,69 @@ const createError = require('http-errors');
 const router = express.Router();
 
 /**
+ * Week 3 Major Task M-084
+ *
+ * GET /
+ *
+ * Fetches general agent performance data for the Agent Performance report.
+ * This endpoint joins the agentPerformance collection with the agents collection
+ * so the client can display each agent's name and average performance.
+ *
+ * Full API path:
+ * GET /api/reports/agent-performance
+ */
+router.get('/', (req, res, next) => {
+  try {
+    mongo(async db => {
+      const agentPerformance = await db.collection('agentPerformance').aggregate([
+        {
+          $lookup: {
+            from: 'agents',
+            localField: 'agentId',
+            foreignField: 'agentId',
+            as: 'agentInfo'
+          }
+        },
+        {
+          $unwind: '$agentInfo'
+        },
+        {
+          $group: {
+            _id: {
+              agentId: '$agentId',
+              name: '$agentInfo.name'
+            },
+            averagePerformance: {
+              $avg: {
+                $avg: '$performanceMetrics.value'
+              }
+            }
+          }
+        },
+        {
+          $project: {
+            _id: 0,
+            agentId: '$_id.agentId',
+            name: '$_id.name',
+            averagePerformance: 1
+          }
+        },
+        {
+          $sort: {
+            name: 1
+          }
+        }
+      ]).toArray();
+
+      res.send(agentPerformance);
+    }, next);
+  } catch (err) {
+    console.error('Error in /api/reports/agent-performance:', err.message);
+    next(err);
+  }
+});
+
+/**
  * @description
  *
  * GET /call-duration-by-date-range

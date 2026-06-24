@@ -18,6 +18,103 @@ describe('Apre Agent Performance API', () => {
     mongo.mockClear();
   });
 
+    /**
+   * Week 3 Major Task M-084
+   * Test the general agent performance report endpoint.
+   */
+  it('should fetch general agent performance data', async () => {
+    mongo.mockImplementation(async (callback) => {
+      const db = {
+        collection: jest.fn().mockReturnThis(),
+        aggregate: jest.fn().mockReturnValue({
+          toArray: jest.fn().mockResolvedValue([
+            {
+              agentId: 1001,
+              name: 'Agent A',
+              averagePerformance: 87.5
+            },
+            {
+              agentId: 1002,
+              name: 'Agent B',
+              averagePerformance: 91.25
+            }
+          ])
+        })
+      };
+
+      await callback(db);
+    });
+
+    const response = await request(app).get('/api/reports/agent-performance');
+
+    expect(response.status).toBe(200);
+    expect(response.body).toEqual([
+      {
+        agentId: 1001,
+        name: 'Agent A',
+        averagePerformance: 87.5
+      },
+      {
+        agentId: 1002,
+        name: 'Agent B',
+        averagePerformance: 91.25
+      }
+    ]);
+  });
+
+  /**
+   * Week 3 Major Task M-084
+   * Verify the report returns the expected fields for the client table.
+   */
+  it('should return agentId, name, and averagePerformance fields', async () => {
+    mongo.mockImplementation(async (callback) => {
+      const db = {
+        collection: jest.fn().mockReturnThis(),
+        aggregate: jest.fn().mockReturnValue({
+          toArray: jest.fn().mockResolvedValue([
+            {
+              agentId: 1001,
+              name: 'Agent A',
+              averagePerformance: 87.5
+            }
+          ])
+        })
+      };
+
+      await callback(db);
+    });
+
+    const response = await request(app).get('/api/reports/agent-performance');
+
+    expect(response.status).toBe(200);
+    expect(response.body[0]).toHaveProperty('agentId');
+    expect(response.body[0]).toHaveProperty('name');
+    expect(response.body[0]).toHaveProperty('averagePerformance');
+  });
+
+  /**
+   * Week 3 Major Task M-084
+   * Verify the endpoint can return an empty report without failing.
+   */
+  it('should return an empty array when no agent performance data is found', async () => {
+    mongo.mockImplementation(async (callback) => {
+      const db = {
+        collection: jest.fn().mockReturnThis(),
+        aggregate: jest.fn().mockReturnValue({
+          toArray: jest.fn().mockResolvedValue([])
+        })
+      };
+
+      await callback(db);
+    });
+
+    const response = await request(app).get('/api/reports/agent-performance');
+
+    expect(response.status).toBe(200);
+    expect(response.body).toEqual([]);
+  });
+  
+
   // Test the call-duration-by-date-range endpoint
   it('should fetch call duration data for agents within a specified date range', async () => {
     mongo.mockImplementation(async (callback) => {
