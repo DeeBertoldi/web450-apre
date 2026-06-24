@@ -310,7 +310,9 @@ export class MainLayoutComponent {
   ];
 
   agentPerformanceReports = [
-    { name: 'Call Duration by Date Range', url: '/reports/agent-performance/call-duration-by-date-range' }
+    // Week 3 Major Task M-084: Added Agent Performance report link to the Agent Performance Reports menu.
+    { name: 'Agent Performance', url: '/reports/agent-performance' },
+    { name: 'Call Duration by Date Range', url: '/reports/agent-performance/call-duration-by-date-range' },
     // Add more reports as needed
   ];
 
