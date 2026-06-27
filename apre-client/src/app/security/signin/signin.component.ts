@@ -6,6 +6,9 @@ import { Router, RouterLink } from '@angular/router';
 import { environment } from '../../../environments/environment';
 import { CookieService } from 'ngx-cookie-service';
 
+// Week 4 Minor Task m-031:
+// Added a required field indicator to the username label in the SigninComponent.
+// This improves the form UX by making it clear that the username field is required.
 @Component({
   selector: 'app-signin',
   standalone: true,
@@ -20,15 +23,22 @@ import { CookieService } from 'ngx-cookie-service';
 
       <form [formGroup]="signinForm" (ngSubmit)="signin();" class="signin__form">
         <div class="signin__form-group">
-          <label for="username" class="signin__label">Username</label>
+          <!-- Week 4 Minor Task m-031:
+               Added a red asterisk to show users that the username field is required. -->
+          <label for="username" class="signin__label">
+            Username <span class="signin__required-indicator">*</span>
+          </label>
           <input id="username" formControlName="username" type="text" class="signin__input" />
         </div>
+
         <div class="signin__form-group">
           <label for="password" class="signin__label">Password</label>
           <input id="password" formControlName="password" type="password" class="signin__input" />
         </div>
+
         <input type="submit" class="signin__button" Value="Submit" />
       </form>
+
       <a href="/" class="signin__return-link">Return to Home</a>
     </div>
   `,
@@ -59,6 +69,13 @@ import { CookieService } from 'ngx-cookie-service';
 
     .signin__label {
       margin-bottom: 5px;
+    }
+
+    /* Week 4 Minor Task m-031:
+       Styles the required field indicator so the required username field is visually clear. */
+    .signin__required-indicator {
+      color: red;
+      font-weight: bold;
     }
 
     .signin__input {
