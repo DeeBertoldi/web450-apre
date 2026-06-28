@@ -4,7 +4,12 @@
  * Date: 8/8/2024
  * File: main-layout.component.ts
  * Description: Main layout of the MEAN Stack Application
+ *
+ * Week 4 Major Task M-105:
+ * Added a Customer Feedback Report link to the Customer Feedback Reports menu
+ * so users can access the new Angular table report from the side navigation.
  */
+
 import { Component } from '@angular/core';
 import { Router, RouterLink, RouterOutlet } from '@angular/router';
 import { CookieService } from 'ngx-cookie-service';
@@ -317,7 +322,13 @@ export class MainLayoutComponent {
   ];
 
   customerFeedbackReports = [
-    { name: 'Channel Rating by Month', url: '/reports/customer-feedback/channel-rating-by-month' }
+    { name: 'Channel Rating by Month', url: '/reports/customer-feedback/channel-rating-by-month' },
+    {
+      // Week 4 Major Task M-105:
+      // Added Customer Feedback Report link to the Customer Feedback Reports side menu.
+      name: 'Customer Feedback Report',
+      url: '/reports/customer-feedback/customer-feedback-report'
+    }
     // Add more reports as needed
   ];
 

@@ -3,6 +3,10 @@
  * Date: 8/8/2024
  * File: app.routes.ts
  * Description: Application routes
+ *
+ * Week 4 Major Task M-105:
+ * Added the Customer Feedback Report route so the Angular client can display
+ * customer feedback data from the new M-105 server API endpoint.
  */
 
 // Import the necessary modules
@@ -24,6 +28,7 @@ import { AgentPerformanceComponent } from './reports/agent-performance/agent-per
 import { CallDurationByDateRangeComponent } from './reports/agent-performance/call-duration-by-date-range/call-duration-by-date-range.component';
 import { ChannelRatingByMonthComponent } from './reports/customer-feedback/channel-rating-by-month/channel-rating-by-month.component';
 import { CustomerFeedbackComponent } from './reports/customer-feedback/customer-feedback.component';
+import { CustomerFeedbackReportComponent } from './reports/customer-feedback/customer-feedback-report/customer-feedback-report.component';
 import { SalesByRegionTabularComponent } from './reports/sales/sales-by-region-tabular/sales-by-region-tabular.component';
 import { MonthlySalesComponent } from './reports/sales/monthly-sales/monthly-sales.component';
 
@@ -78,6 +83,12 @@ export const customerFeedbackRoutes: Routes = [
   {
     path: 'channel-rating-by-month',
     component: ChannelRatingByMonthComponent
+  },
+  {
+    // Week 4 Major Task M-105:
+    // Added route for the new Customer Feedback Report table component.
+    path: 'customer-feedback-report',
+    component: CustomerFeedbackReportComponent
   }
 ];
 

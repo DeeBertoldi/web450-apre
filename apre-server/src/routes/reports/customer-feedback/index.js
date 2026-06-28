@@ -3,6 +3,11 @@
  * Date: 8/14/24
  * File: index.js
  * Description: Apre customer feedback API for the customer feedback reports
+ *
+ * Week 4 Major Task M-105:
+ * Added a general customer feedback report API endpoint.
+ * This endpoint fetches customer feedback records from MongoDB so the Angular client
+ * can display the data in a table report.
  */
 
 'use strict';
@@ -12,6 +17,50 @@ const { mongo } = require('../../../utils/mongo');
 const createError = require('http-errors');
 
 const router = express.Router();
+
+/**
+ * Week 4 Major Task M-105:
+ *
+ * GET /
+ *
+ * Fetches customer feedback data for the Customer Feedback Report.
+ * This endpoint returns the main customer feedback fields used by the Angular table component.
+ *
+ * Full API path:
+ * GET /api/reports/customer-feedback
+ *
+ * Example:
+ * fetch('/api/reports/customer-feedback')
+ *  .then(response => response.json())
+ *  .then(data => console.log(data));
+ */
+router.get('/', (req, res, next) => {
+  try {
+    mongo(async db => {
+      // Week 4 Major Task M-105:
+      // Fetch customer feedback records from the customerFeedback collection.
+      // The projection removes _id and keeps only the fields needed by the report table.
+      const data = await db.collection('customerFeedback').find(
+        {},
+        {
+          projection: {
+            _id: 0,
+            date: 1,
+            channel: 1,
+            rating: 1,
+            feedbackType: 1,
+            performanceMetrics: 1
+          }
+        }
+      ).sort({ date: 1 }).toArray();
+
+      res.send(data);
+    }, next);
+  } catch (err) {
+    console.error('Error in /api/reports/customer-feedback', err);
+    next(err);
+  }
+});
 
 /**
  * @description
@@ -33,7 +82,7 @@ router.get('/channel-rating-by-month', (req, res, next) => {
       return next(createError(400, 'month and channel are required'));
     }
 
-    mongo (async db => {
+    mongo(async db => {
       const data = await db.collection('customerFeedback').aggregate([
         {
           $addFields: {
@@ -46,7 +95,7 @@ router.get('/channel-rating-by-month', (req, res, next) => {
               channel: "$channel",
               month: { $month: "$date" },
             },
-            ratingAvg: { $avg: '$rating'}
+            ratingAvg: { $avg: '$rating' }
           }
         },
         {
